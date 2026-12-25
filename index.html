@@ -5253,8 +5253,7 @@
           "• وضعیت: " + statusBadgeVal + " (" + deltaDisplay + ")",
           "• موعد بعدی: " + formatJalaliLong(nextDate) + " (" + formatGregSlash(nextDate) + ")",
           "• برنامه فعلی: " + intervalLabel
-        ].join("
-");
+        ].join("\n");
 
         lastVacResult = {
           speciesFa: spFa,
@@ -5286,8 +5285,7 @@
         const stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + "T" +
           pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + "Z";
         const title = "یادآور " + lastVacResult.serviceName + " - " + activeConfig.clinicName;
-        const desc = lastVacResult.summaryText.replace(/
-/g, "\n") + "\nتلفن کلینیک: " + activeConfig.phone;
+        const desc = lastVacResult.summaryText.replace(/\n/g, "\\n") + "\\nتلفن کلینیک: " + activeConfig.phone;
         const ics = [
           "BEGIN:VCALENDAR",
           "VERSION:2.0",
@@ -5313,8 +5311,7 @@
           "END:VALARM",
           "END:VEVENT",
           "END:VCALENDAR"
-        ].join("
-");
+        ].join("\r\n");
 
         const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -5758,8 +5755,7 @@
           "• جرم دندان: " + tartarLabels[denTartar] + " | لثه: " + gumLabels[denGum] + " | بوی دهان: " + breathLabels[denBreath],
           "• علائم هشدار: " + flagsSummary,
           "• اولویت پیشنهادی: " + clinicPriority + " (" + nextPlan + ")"
-        ].join("
-");
+        ].join("\n");
 
         lastDentalResult = {
           speciesFa: spFa,
